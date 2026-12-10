@@ -1,0 +1,6 @@
+This is a complete Django project; its settings already register crm, rest_framework,
+django_filters and corsheaders. Do not duplicate INSTALLED_APPS or URL prefixes.
+
+To integrate into a different Django service, install requirements, register crm,
+rest_framework and django_filters, include crm.urls once at api/v1/, apply migrations,
+and load the crm_comparison fixture. Public routes are read-only.

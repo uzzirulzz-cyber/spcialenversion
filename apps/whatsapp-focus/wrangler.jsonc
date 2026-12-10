@@ -1,0 +1,41 @@
+{
+  "name": "pulse-whatsapp-finder",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-10-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+  "ratelimits": [
+    {
+      "name": "LOGIN_LIMIT",
+      "namespace_id": "2026102101",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "SCAN_LIMIT",
+      "namespace_id": "2026102102",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    }
+  ],
+  "build": {
+    "command": "node cloudflare/build.mjs"
+  },
+  "routes": [
+    {
+      "pattern": "nextradepro.top/*",
+      "zone_id": "21a549d629e622007134ec43c0741ff1"
+    }
+  ]
+}
